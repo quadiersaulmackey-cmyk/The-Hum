@@ -1,0 +1,25 @@
+projects:
+  - name: The Hum
+    environments:
+      - name: Staging
+        services:
+          - type: web
+            name: intepra-hum-staging
+            runtime: node
+            region: virginia
+            plan: free
+            branch: main
+            autoDeployTrigger: 'off'
+            buildCommand: npx --yes pnpm@11.25.0 install --prod --frozen-lockfile --ignore-scripts
+            startCommand: node server.mjs
+            healthCheckPath: /healthz
+            envVars:
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: the-hum-staging-db
+                  property: connectionString
+        databases:
+          - name: the-hum-staging-db
+            plan: free
+            region: virginia
+            ipAllowList: []
